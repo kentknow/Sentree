@@ -1,16 +1,13 @@
 "use client";
 
 import Sidebar from "@/components/Sidebar";
+import LogoutButton from "@/components/LogoutButton";
+import ThresholdPanel from "@/components/ThresholdPanel";
 import { 
   Bell, 
-  LogOut, 
   User as UserIcon, 
   Calendar, 
   AlertTriangle, 
-  Thermometer, 
-  Droplets, 
-  Battery, 
-  Wind 
 } from "lucide-react";
 
 export default function DeviceConfiguration() {
@@ -31,9 +28,7 @@ export default function DeviceConfiguration() {
             <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
               <Bell className="w-5 h-5" />
             </button>
-            <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
-              <LogOut className="w-5 h-5" />
-            </button>
+            <LogoutButton />
           </div>
         </header>
 
@@ -45,94 +40,8 @@ export default function DeviceConfiguration() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             
-            {/* Left Panel: Threshold Configuration */}
-            <div className="bg-[#182622]/90 border border-emerald-800/40 rounded-3xl p-6 shadow-xl space-y-6">
-              <h2 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Threshold Configuration
-              </h2>
-
-              {/* Soil & Moisture Thresholds */}
-              <div>
-                <p className="text-sm font-medium text-slate-200 mb-3">Soil & Moisture Thresholds</p>
-                <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">Low</span>
-                    <input type="range" defaultValue={10} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">10%</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">Normal</span>
-                    <input type="range" defaultValue={30} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">30%</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">High</span>
-                    <input type="range" defaultValue={40} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">40%</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Air Temperature Limits */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-sm font-medium text-slate-200">Air Temperature Limits</p>
-                  <Thermometer className="w-4 h-4 text-emerald-400" />
-                </div>
-                <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">min</span>
-                    <input type="range" defaultValue={20} min={0} max={50} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">20°C</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">max</span>
-                    <input type="range" defaultValue={35} min={0} max={50} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">35°C</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Humidity Range */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-sm font-medium text-slate-200">Humidity Range</p>
-                  <Droplets className="w-4 h-4 text-cyan-400" />
-                </div>
-                <div className="space-y-3 text-xs text-slate-300">
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">min</span>
-                    <input type="range" defaultValue={30} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">30%</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="w-12">max</span>
-                    <input type="range" defaultValue={32} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                    <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">32%</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Battery Alert Threshold */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-sm font-medium text-slate-200">Battery Alert Threshold</p>
-                  <Battery className="w-4 h-4 text-amber-400" />
-                </div>
-                <div className="flex items-center gap-3 text-xs text-slate-300">
-                  <span className="w-12">max</span>
-                  <input type="range" defaultValue={10} min={0} max={100} className="w-full accent-emerald-400 h-1.5 bg-[#0e1714] rounded-lg cursor-pointer" />
-                  <span className="w-10 bg-[#111e1a] px-2 py-0.5 rounded text-center border border-emerald-900/50">10%</span>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-4 flex justify-center">
-                <button className="w-full py-2.5 rounded-full border border-emerald-400 text-emerald-100 font-medium hover:bg-emerald-900/40 transition text-sm">
-                  Save Thresholds
-                </button>
-              </div>
-            </div>
+            {/* Left Panel: Threshold Configuration (admin only) */}
+            <ThresholdPanel />
 
             {/* Right Panel: MQTT Sensor Node Calibration */}
             <div className="space-y-6">

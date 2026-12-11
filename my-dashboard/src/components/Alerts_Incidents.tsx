@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Sidebar from "@/components/Sidebar";
+import LogoutButton from "@/components/LogoutButton";
+import { useProfile } from "@/lib/useProfile";
 import {
   Bell,
-  LogOut,
   User as UserIcon,
   Search,
   LayoutGrid,
@@ -19,6 +20,7 @@ import {
   Wifi,
   BatteryLow,
   Sprout,
+  Lock,
 } from "lucide-react";
 
 type Status = "Active" | "Acknowledged" | "Resolved";
@@ -138,6 +140,7 @@ const alertsData: Alert[] = [
 export default function AlertsIncidents() {
   const [query, setQuery] = useState("");
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const { isAdmin } = useProfile();
 
   const getStatusBadge = (status: Status) => {
     switch (status) {
@@ -178,9 +181,7 @@ export default function AlertsIncidents() {
             <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
               <Bell className="w-5 h-5" />
             </button>
-            <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
-              <LogOut className="w-5 h-5" />
-            </button>
+            <LogoutButton />
           </div>
         </header>
 
@@ -370,7 +371,13 @@ export default function AlertsIncidents() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">Threshold</span>
-                  <span className="text-sky-400 font-medium">{selectedAlert.threshold}</span>
+                  {isAdmin ? (
+                    <span className="text-sky-400 font-medium">{selectedAlert.threshold}</span>
+                  ) : (
+                    <span className="flex items-center gap-1 text-slate-500 italic">
+                      <Lock className="w-3 h-3" /> Admin only
+                    </span>
+                  )}
                 </div>
               </div>
 

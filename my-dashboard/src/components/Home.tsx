@@ -1,9 +1,9 @@
 "use client";
 
 import Sidebar from "@/components/Sidebar";
+import LogoutButton from "@/components/LogoutButton";
 import { 
   Bell, 
-  LogOut, 
   User as UserIcon, 
   CheckCircle2, 
   Signal, 
@@ -29,9 +29,7 @@ export default function HomeOverview() {
             <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
               <Bell className="w-5 h-5" />
             </button>
-            <button className="p-2 rounded-full hover:bg-emerald-900/30 text-slate-300">
-              <LogOut className="w-5 h-5" />
-            </button>
+            <LogoutButton />
           </div>
         </header>
 

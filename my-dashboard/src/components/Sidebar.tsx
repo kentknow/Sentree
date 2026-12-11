@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useProfile } from "@/lib/useProfile";
 import { 
   Home, 
   Activity, 
@@ -14,6 +15,7 @@ import {
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { profile } = useProfile();
 
   const navItems = [
     { name: "Home/Overview", href: "/", icon: Home },
@@ -58,6 +60,14 @@ export default function Sidebar() {
           })}
         </nav>
       </div>
+
+      {/* Signed-in user */}
+      {profile && (
+        <div className="mt-8 px-3 py-3 rounded-xl bg-emerald-950/40 border border-emerald-900/50">
+          <p className="text-sm text-slate-100 truncate">{profile.full_name || profile.email}</p>
+          <p className="text-[11px] text-emerald-400">{profile.role}</p>
+        </div>
+      )}
     </aside>
   );
 }
